@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phi — thermique et construction écologique</title>
+<meta name="description" content="Réviser la thermique du bâtiment, les matériaux biosourcés et la conception bioclimatique, jusqu'au niveau ingénieur.">
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Registre du contenu : chaque fichier de contenu/ s'y inscrit.
+  window.PHI = { modules: [], mats: [], module(m) { this.modules.push(m); }, materiaux(l) { this.mats.push(...l); } };
+</script>
+</head>
+<body>
+<header class="barre">
+  <a class="marque" href="#/" aria-label="Accueil">
+    <span class="phi">φ</span>
+    <span><strong>Phi</strong><small>Thermique &amp; construction écologique</small></span>
+  </a>
+  <nav class="onglets-haut" aria-label="Navigation principale">
+    <a href="#/parcours" data-onglet="parcours">Parcours</a>
+    <a href="#/reviser" data-onglet="reviser">Réviser</a>
+    <a href="#/materiaux" data-onglet="materiaux">Matériaux</a>
+    <a href="#/outils" data-onglet="outils">Outils</a>
+  </nav>
+  <button id="btn-aide" class="rond" title="Aide sur cet écran" aria-label="Aide sur cet écran">?</button>
+</header>
+
+<main id="vue" tabindex="-1"></main>
+
+<nav class="onglets-bas" aria-label="Navigation principale">
+  <a href="#/" data-onglet="accueil"><span aria-hidden="true">⌂</span>Accueil</a>
+  <a href="#/parcours" data-onglet="parcours"><span aria-hidden="true">☰</span>Parcours</a>
+  <a href="#/reviser" data-onglet="reviser"><span aria-hidden="true">↻</span>Réviser</a>
+  <a href="#/materiaux" data-onglet="materiaux"><span aria-hidden="true">▦</span>Matériaux</a>
+  <a href="#/outils" data-onglet="outils"><span aria-hidden="true">⚙</span>Outils</a>
+</nav>
+
+<dialog id="dialogue">
+  <div class="dialogue-tete"><h2 id="dialogue-titre"></h2><button class="fermer" id="dialogue-fermer" aria-label="Fermer">×</button></div>
+  <div id="dialogue-corps"></div>
+</dialog>
+
+<script src="moteur.js"></script>
+<script src="contenu/materiaux.js"></script>
+<script src="contenu/bases.js"></script>
+<script src="contenu/hygrothermie.js"></script>
+<script src="contenu/biosources.js"></script>
+<script src="contenu/bioclimatique.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
